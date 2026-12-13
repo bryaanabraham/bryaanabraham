@@ -174,42 +174,48 @@
   <text class="mono muted" x="80" y="160">Python • PyTorch • TensorFlow • Scikit-Learn • OpenCV • Generative AI / LLMs</text>
 
   <!-- DATA -->
-  <text class="mono label" x="40" y="195">&gt; loading data.engineering</text>
-  <text class="mono dots" x="320" y="195">................</text>
-  <text class="mono ok" x="520" y="195">OK</text>
-  <text class="mono muted" x="80" y="220">NumPy • Pandas • MySQL • Redis • Anaconda • R</text>
+  <text class="mono label" x="40" y="190">&gt; loading data.engineering</text>
+  <text class="mono dots" x="320" y="190">................</text>
+  <text class="mono ok" x="520" y="190">OK</text>
+  <text class="mono muted" x="80" y="215">NumPy • Pandas • MySQL • Redis • Anaconda • R</text>
 
   <!-- BACKEND -->
-  <text class="mono label" x="40" y="255">&gt; loading backend.api</text>
-  <text class="mono dots" x="280" y="255">....................</text>
-  <text class="mono ok" x="520" y="255">OK</text>
-  <text class="mono muted" x="80" y="280">FastAPI • WebSockets • SSE Streaming</text>
+  <text class="mono label" x="40" y="245">&gt; loading backend.api</text>
+  <text class="mono dots" x="280" y="245">....................</text>
+  <text class="mono ok" x="520" y="245">OK</text>
+  <text class="mono muted" x="80" y="270">FastAPI • WebSockets • SSE Streaming</text>
+
+  <!-- FULL STACK -->
+  <text class="mono label" x="40" y="300">&gt; loading fullstack.web</text>
+  <text class="mono dots" x="300" y="300">..................</text>
+  <text class="mono ok" x="520" y="300">OK</text>
+  <text class="mono muted" x="80" y="325">JavaScript • React • Node.js • SQL • REST APIs • Postman</text>
 
   <!-- CLOUD -->
-  <text class="mono label" x="40" y="315">&gt; loading cloud.infrastructure</text>
-  <text class="mono dots" x="340" y="315">...............</text>
-  <text class="mono ok" x="520" y="315">OK</text>
-  <text class="mono muted" x="80" y="340">AWS • GCP • Azure • Docker • Kubernetes • Terraform</text>
+  <text class="mono label" x="40" y="355">&gt; loading cloud.infrastructure</text>
+  <text class="mono dots" x="340" y="355">...............</text>
+  <text class="mono ok" x="520" y="355">OK</text>
+  <text class="mono muted" x="80" y="380">AWS • GCP • Azure • Docker • Kubernetes • Terraform</text>
 
   <!-- DEV ENV -->
-  <text class="mono label" x="40" y="375">&gt; loading dev.environment</text>
-  <text class="mono dots" x="310" y="375">................</text>
-  <text class="mono ok" x="520" y="375">OK</text>
-  <text class="mono muted" x="80" y="400">Git • GitHub • VS Code • Bash • Linux • Pytest</text>
+  <text class="mono label" x="40" y="410">&gt; loading dev.environment</text>
+  <text class="mono dots" x="310" y="410">................</text>
+  <text class="mono ok" x="520" y="410">OK</text>
+  <text class="mono muted" x="80" y="435">Git • GitHub • VS Code • Bash • Linux • Pytest</text>
 
   <!-- SYSTEM / HARDWARE -->
-  <text class="mono label" x="40" y="435">&gt; loading edge.ai.hardware</text>
-  <text class="mono dots" x="300" y="435">..................</text>
-  <text class="mono ok" x="520" y="435">OK</text>
-  <text class="mono muted" x="80" y="460">Raspberry Pi • Arduino • Embedded AI Integrations • IoT Prototyping</text>
+  <text class="mono label" x="40" y="465">&gt; loading edge.ai.hardware</text>
+  <text class="mono dots" x="300" y="465">..................</text>
+  <text class="mono ok" x="520" y="465">OK</text>
+  <text class="mono muted" x="80" y="490">Raspberry Pi • Arduino • Embedded AI Integrations • IoT Prototyping</text>
 
   <!-- SPECIALIZATIONS -->
-  <text class="mono section" x="40" y="510">System.Specializations</text>
-  <text class="mono muted" x="80" y="535">Computer Vision • Voice AI • Generative AI • AI Automation</text>
-  <text class="mono muted" x="80" y="560">Real-time Systems • Model Deployment • Full Stack Engineering</text>
+  <text class="mono section" x="40" y="535">System.Specializations</text>
+  <text class="mono muted" x="80" y="560">Computer Vision • Voice AI • Generative AI • AI Automation</text>
+  <text class="mono muted" x="80" y="585">Real-time Systems • Model Deployment • Full Stack Engineering</text>
 
   <!-- STATUS FOOTER -->
-  <text class="mono muted" x="40" y="610">Runtime Focus → Scalable AI Systems • Automation Platforms • Cloud-Native Apps</text>
+  <text class="mono muted" x="40" y="625">Runtime Focus → Scalable AI Systems • Automation Platforms • Cloud-Native Apps</text>
   </svg>
 
   <!-- Section 4: Certificates (980x580 scaled to 1300x769) -->
@@ -330,7 +336,7 @@
   
 <text class="mono label" x="40" y="320">Last Year</text>
 <text class="mono dots" x="220" y="320">......................</text>
-<text class="mono val" x="500" y="320">1268</text>
+<text class="mono val" x="500" y="320">1269</text>
 
 <text class="mono label" x="40" y="350">Current Streak</text>
 <text class="mono dots" x="220" y="350">......................</text>
@@ -342,7 +348,7 @@
 
 <text class="mono label" x="40" y="410">Avg / Day</text>
 <text class="mono dots" x="220" y="410">......................</text>
-<text class="mono val" x="500" y="410">3.47</text>
+<text class="mono val" x="500" y="410">3.48</text>
 
 
 <text class="mono section" x="40" y="460">Languages.Usage</text>
@@ -360,7 +366,7 @@
 <text class="mono val" x="500" y="560">1.6%</text>
 
 <!-- RIGHT COLUMN -->
-  <text class="mono section" x="620" y="100">Top.Repositories</text>
+  <text class="mono section" x="620" y="100">Top.Repositories.Public</text>
   <text class="mono label" x="620" y="135">EcoCode</text>
 <text class="mono muted" x="620" y="155">Dart</text>
 <text class="mono val"   x="620" y="175">★ 3   ⑂ 2</text>
