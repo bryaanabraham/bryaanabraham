@@ -34,7 +34,7 @@
 
     <text class="mono label" x="40"  y="114">Uptime:</text>
     <text class="mono dots"  x="205" y="114">................................</text>
-    <text class="mono val"   x="520" y="114">23 years and 21 days</text>
+    <text class="mono val"   x="520" y="114">23 years, 7 months and 18 days</text>
 
     <text class="mono label" x="40"  y="138">Host:</text>
     <text class="mono dots"  x="205" y="138">................................</text>
@@ -109,21 +109,20 @@
   <!-- WORK EXPERIENCE -->
   <text class="mono section" x="40" y="100">Experience.Work</text>
 
-  <text class="mono label" x="40" y="140">86000 (Mobileware Technologies) — Associate AI Engineer</text>
-  <text class="mono muted" x="40" y="165">Designing AI automation systems reducing manual operations by 70–80%</text>
-  <text class="mono muted" x="40" y="185">Working in association with BrowsEZ on SaaS Control Plane tooling</text>
-  <text class="mono muted" x="40" y="205">Frontend: React + Vite platform for org onboarding &amp; runtime instance management</text>
-  <text class="mono muted" x="40" y="225">Built UI for Middleware &amp; MCP instances, OpenAPI-based Direct HTTP tool creation</text>
-  <text class="mono muted" x="40" y="245">Integrated custom tools &amp; UI modules published via BrowsEZ CLI</text>
-  <text class="mono muted" x="40" y="265">Implemented observability dashboards with live logs via WebSocket / SSE</text>
-  <text class="mono muted" x="40" y="285">Connected to FastAPI backend using REST APIs + real-time streaming channels</text>
+  <text class="mono label" x="40" y="140">86400 (Mobileware Technologies) — Lead AI Engineer · Jan 2026–Present</text>
+  <text class="mono muted" x="40" y="165">Founded &amp; architected BrowsEZ — NL-first automation, up to 95% less manual work</text>
+  <text class="mono muted" x="40" y="185">Spearheaded all company-wide AI initiatives → 50+ internal &amp; client use cases in 6 months</text>
+  <text class="mono muted" x="40" y="205">Built deterministic AI reconciliation engine processing 30 lakh+ transactions/day</text>
+  <text class="mono muted" x="40" y="225">NL database querying for banks → self-service ticket resolution, saving up to 3 hrs/day</text>
+  <text class="mono muted" x="40" y="245">CodEZ: plain-English logic → agent generates, tests &amp; deploys serverless tools</text>
+  <text class="mono muted" x="40" y="265">Canvas: live AI dashboard streaming agent outputs → 10 hrs/week of reporting eliminated</text>
 
-  <text class="mono label" x="40" y="325">Mahindra and Mahindra — AI Intern</text>
-  <text class="mono muted" x="40" y="350">Voice AI assistant handling 5,000+ daily calls (test drives, enquiries, lead updates)</text>
-  <text class="mono muted" x="40" y="370">Validated 60+ dialogue flows &amp; 100+ prompt versions → 90% response stability</text>
-  <text class="mono muted" x="40" y="390">Built CCTV face recognition system (96% accuracy, &lt;150ms latency in similarity matching)</text>
-  <text class="mono muted" x="40" y="410">Proposed AI background generation → 99% faster image production, 70–80% cost cut</text>
-  <text class="mono muted" x="40" y="430">Developed document forgery + cross-doc face match detection (90%+ fraud accuracy)</text>
+  <text class="mono label" x="40" y="305">Mahindra and Mahindra — AI Intern · Jan 2025–Dec 2025</text>
+  <text class="mono muted" x="40" y="330">Co-developed cloud-deployed Voice AI assistant handling 5,000+ daily calls</text>
+  <text class="mono muted" x="40" y="350">Integrated the voice bot across 10+ Mahindra vehicle brands with brand-specific flows</text>
+  <text class="mono muted" x="40" y="370">Led testing &amp; deployment of 60+ dialogue flows, 20+ versions → 90% intent accuracy</text>
+  <text class="mono muted" x="40" y="390">Built real-time face recognition for contactless hotel check-in (96% accuracy)</text>
+  <text class="mono muted" x="40" y="410">AI image background generation → 99% faster creation, 70–80% cost reduction</text>
 
   <!-- PUBLICATIONS -->
   <text class="mono section" x="40" y="480">Experience.Publications</text>
@@ -312,11 +311,11 @@
   
 <text class="mono label" x="40" y="140">Followers</text>
 <text class="mono dots" x="220" y="140">......................</text>
-<text class="mono val" x="500" y="140">5</text>
+<text class="mono val" x="500" y="140">6</text>
 
 <text class="mono label" x="40" y="170">Public Repos</text>
 <text class="mono dots" x="220" y="170">......................</text>
-<text class="mono val" x="500" y="170">18</text>
+<text class="mono val" x="500" y="170">19</text>
 
 <text class="mono label" x="40" y="200">Stars</text>
 <text class="mono dots" x="220" y="200">......................</text>
@@ -331,19 +330,19 @@
   
 <text class="mono label" x="40" y="320">Last Year</text>
 <text class="mono dots" x="220" y="320">......................</text>
-<text class="mono val" x="500" y="320">225</text>
+<text class="mono val" x="500" y="320">1268</text>
 
 <text class="mono label" x="40" y="350">Current Streak</text>
 <text class="mono dots" x="220" y="350">......................</text>
-<text class="mono val" x="500" y="350">0</text>
+<text class="mono val" x="500" y="350">1</text>
 
 <text class="mono label" x="40" y="380">Longest Streak</text>
 <text class="mono dots" x="220" y="380">......................</text>
-<text class="mono val" x="500" y="380">5</text>
+<text class="mono val" x="500" y="380">12</text>
 
 <text class="mono label" x="40" y="410">Avg / Day</text>
 <text class="mono dots" x="220" y="410">......................</text>
-<text class="mono val" x="500" y="410">0.61</text>
+<text class="mono val" x="500" y="410">3.47</text>
 
 
 <text class="mono section" x="40" y="460">Languages.Usage</text>
