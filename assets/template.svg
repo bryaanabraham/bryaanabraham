@@ -319,17 +319,21 @@
 <text class="mono dots" x="220" y="140">......................</text>
 <text class="mono val" x="500" y="140">{{followers}}</text>
 
-<text class="mono label" x="40" y="170">Public Repos</text>
-<text class="mono dots" x="220" y="170">......................</text>
-<text class="mono val" x="500" y="170">{{public_repos}}</text>
+<text class="mono label" x="40" y="165">Public Repos</text>
+<text class="mono dots" x="220" y="165">......................</text>
+<text class="mono val" x="500" y="165">{{public_repos}}</text>
 
-<text class="mono label" x="40" y="200">Stars</text>
-<text class="mono dots" x="220" y="200">......................</text>
-<text class="mono val" x="500" y="200">{{stars}}</text>
+<text class="mono label" x="40" y="190">Private Repos</text>
+<text class="mono dots" x="220" y="190">......................</text>
+<text class="mono val" x="500" y="190">{{private_repos}}</text>
 
-<text class="mono label" x="40" y="230">Forks</text>
-<text class="mono dots" x="220" y="230">......................</text>
-<text class="mono val" x="500" y="230">{{forks}}</text>
+<text class="mono label" x="40" y="215">Stars</text>
+<text class="mono dots" x="220" y="215">......................</text>
+<text class="mono val" x="500" y="215">{{stars}}</text>
+
+<text class="mono label" x="40" y="240">Forks</text>
+<text class="mono dots" x="220" y="240">......................</text>
+<text class="mono val" x="500" y="240">{{forks}}</text>
 
 
 <text class="mono section" x="40" y="280">Activity.Stats</text>

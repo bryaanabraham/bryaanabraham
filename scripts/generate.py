@@ -17,15 +17,30 @@ from pathlib import Path
 # ── Config ─────────────────────────────────────────────────────────────────
 
 USERNAME   = "bryaanabraham"
-TOKEN      = os.getenv("GH_TOKEN")
+PAT        = os.getenv("GH_PAT") or ""
+FALLBACK   = os.getenv("GH_TOKEN") or ""
 BIRTH_DATE = date(2003, 4, 25)
 
 TEMPLATE_PATH = Path("assets/template.svg")
 OUTPUT_PATH   = Path("assets/final.svg")
 
-if not TOKEN:
-    raise SystemExit("GH_TOKEN is not set: the workflow must pass a token to this script.")
 
+
+def _pick_token() -> tuple[str, bool]:
+    """Return (token, has_private_access). Prefer the personal token; fall back if it is bad."""
+    if PAT:
+        r = requests.get("https://api.github.com/user",
+                         headers={"Authorization": f"Bearer {PAT}"}, timeout=10)
+        if r.status_code == 200 and r.json().get("login", "").lower() == USERNAME.lower():
+            return PAT, True
+        print(f"::warning::GH_PAT rejected ({r.status_code}); it may have expired. "
+              "Using built-in token: private stats skipped this run.")
+    if not FALLBACK:
+        raise SystemExit("No usable token: set GH_PAT or GH_TOKEN.")
+    return FALLBACK, False
+
+
+TOKEN, PRIVATE_ACCESS = _pick_token()
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 
 
@@ -72,14 +87,30 @@ def calculate_age(birth_date: date) -> str:
 
 # ── GitHub stats ─────────────────────────────────────────────────────────────
 
+def _list_repos() -> list[dict]:
+    """Owned repos. With the personal token this includes private ones."""
+    base = ("https://api.github.com/user/repos?affiliation=owner&visibility=all"
+            if PRIVATE_ACCESS else
+            f"https://api.github.com/users/{USERNAME}/repos?type=owner")
+    out, page = [], 1
+    while True:
+        batch = _get(f"{base}&per_page=100&page={page}")
+        out.extend(batch)
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
 def fetch_github_stats():
-    user  = _get(f"https://api.github.com/users/{USERNAME}")
-    repos = _get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100")
+    user      = _get(f"https://api.github.com/users/{USERNAME}")
+    all_repos = _list_repos()
+    repos     = [r for r in all_repos if not r["private"]]   # public only: shown by name
+    private_count = (len(all_repos) - len(repos)) if PRIVATE_ACCESS else None
     total_stars = sum(r["stargazers_count"] for r in repos)
     total_forks = sum(r["forks_count"]      for r in repos)
-    # Languages
+    # Languages (public + private, aggregated: no repo names leave this function)
     language_bytes: dict[str, int] = {}
-    for repo in repos:
+    for repo in all_repos:
         langs = _get(repo["languages_url"])
         for lang, nbytes in langs.items():
             language_bytes[lang] = language_bytes.get(lang, 0) + nbytes
@@ -152,6 +183,7 @@ def fetch_github_stats():
             "username":     USERNAME,
             "followers":    user["followers"],
             "public_repos": user["public_repos"],
+            "private_repos": private_count,
             "stars_total":  total_stars,
             "forks_total":  total_forks,
         },
@@ -180,6 +212,10 @@ def lang_color(name: str) -> str:
         "Python":           "#4ade80",
         "Jupyter Notebook": "#60a5fa",
         "Cython":           "#a78bfa",
+        "JavaScript":       "#facc15",
+        "TypeScript":       "#3b82f6",
+        "HTML":             "#f97316",
+        "CSS":              "#ec4899",
     }.get(name, "#64748b")
 
 
@@ -237,6 +273,8 @@ def main():
     # Stats — profile
     svg = svg.replace("{{followers}}",    str(profile["followers"]))
     svg = svg.replace("{{public_repos}}", str(profile["public_repos"]))
+    priv = profile["private_repos"]
+    svg = svg.replace("{{private_repos}}", "—" if priv is None else str(priv))
     svg = svg.replace("{{stars}}",  str(profile["stars_total"]))
     svg = svg.replace("{{forks}}",  str(profile["forks_total"]))
 
