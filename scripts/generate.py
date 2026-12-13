@@ -88,14 +88,18 @@ def calculate_age(birth_date: date) -> str:
 # ── GitHub stats ─────────────────────────────────────────────────────────────
 
 def _list_repos() -> list[dict]:
-    """Owned repos. With the personal token this includes private ones."""
-    base = ("https://api.github.com/user/repos?affiliation=owner&visibility=all"
+    """Repos you own plus repos of orgs you belong to (private included) when the
+    personal token is available; otherwise only your own public repos."""
+    base = ("https://api.github.com/user/repos?affiliation=owner,organization_member,collaborator&visibility=all"
             if PRIVATE_ACCESS else
             f"https://api.github.com/users/{USERNAME}/repos?type=owner")
     out, page = [], 1
     while True:
         batch = _get(f"{base}&per_page=100&page={page}")
-        out.extend(batch)
+        # Keep your own repos and org repos; skip other people's personal repos.
+        out.extend(r for r in batch
+                   if r["owner"]["login"].lower() == USERNAME.lower()
+                   or r["owner"]["type"] == "Organization")
         if len(batch) < 100:
             return out
         page += 1
@@ -105,6 +109,7 @@ def fetch_github_stats():
     user      = _get(f"https://api.github.com/users/{USERNAME}")
     all_repos = _list_repos()
     repos     = [r for r in all_repos if not r["private"]]   # public only: shown by name
+    public_count  = len(repos) if PRIVATE_ACCESS else user["public_repos"]
     private_count = (len(all_repos) - len(repos)) if PRIVATE_ACCESS else None
     total_stars = sum(r["stargazers_count"] for r in repos)
     total_forks = sum(r["forks_count"]      for r in repos)
@@ -182,7 +187,7 @@ def fetch_github_stats():
         "profile": {
             "username":     USERNAME,
             "followers":    user["followers"],
-            "public_repos": user["public_repos"],
+            "public_repos": public_count,
             "private_repos": private_count,
             "stars_total":  total_stars,
             "forks_total":  total_forks,
@@ -222,7 +227,8 @@ def lang_color(name: str) -> str:
 def build_language_bars(languages: dict[str, float]) -> str:
     y = 500
     bars = []
-    for lang, pct in sorted(languages.items(), key=lambda x: x[1], reverse=True):
+    # Top 5 only: more bars would run past the bottom of the card.
+    for lang, pct in sorted(languages.items(), key=lambda x: x[1], reverse=True)[:5]:
         if pct < 1:
             continue
         width = int(pct * 2.6)
