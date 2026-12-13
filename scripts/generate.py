@@ -23,7 +23,17 @@ BIRTH_DATE = date(2003, 4, 25)
 TEMPLATE_PATH = Path("assets/template.svg")
 OUTPUT_PATH   = Path("assets/final.svg")
 
+if not TOKEN:
+    raise SystemExit("GH_TOKEN is not set: the workflow must pass a token to this script.")
+
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
+
+
+def _get(url: str):
+    r = requests.get(url, headers=HEADERS, timeout=10)
+    if r.status_code != 200:
+        raise SystemExit(f"GitHub API {r.status_code} for {url}: {r.text[:300]}")
+    return r.json()
 
 # ── Age ─────────────────────────────────────────────────────────────────────
 
@@ -63,21 +73,14 @@ def calculate_age(birth_date: date) -> str:
 # ── GitHub stats ─────────────────────────────────────────────────────────────
 
 def fetch_github_stats():
-    user  = requests.get(
-        f"https://api.github.com/users/{USERNAME}",
-        headers=HEADERS, timeout=10
-    ).json()
-    repos = requests.get(
-        f"https://api.github.com/users/{USERNAME}/repos?per_page=100",
-        headers=HEADERS, timeout=10
-    ).json()
-    print(repos)
+    user  = _get(f"https://api.github.com/users/{USERNAME}")
+    repos = _get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100")
     total_stars = sum(r["stargazers_count"] for r in repos)
     total_forks = sum(r["forks_count"]      for r in repos)
     # Languages
     language_bytes: dict[str, int] = {}
     for repo in repos:
-        langs = requests.get(repo["languages_url"], headers=HEADERS, timeout=10).json()
+        langs = _get(repo["languages_url"])
         for lang, nbytes in langs.items():
             language_bytes[lang] = language_bytes.get(lang, 0) + nbytes
 
@@ -111,6 +114,8 @@ def fetch_github_stats():
         "https://api.github.com/graphql",
         json=gql_query, headers=HEADERS, timeout=10
     ).json()
+    if "data" not in gql or not gql["data"].get("user"):
+        raise SystemExit(f"GraphQL query failed: {gql}")
 
     calendar_data = (
         gql["data"]["user"]["contributionsCollection"]["contributionCalendar"]

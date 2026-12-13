@@ -30,7 +30,9 @@ jobs:
 
       - name: Generate final.svg
         env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}
+          # Built-in token: auto-issued per run, never expires.
+          # Optional: add a GH_PAT secret to override (e.g. to count private contributions).
+          GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
         run: |
           python scripts/generate.py
 
