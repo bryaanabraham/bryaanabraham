@@ -34,7 +34,7 @@
 
     <text class="mono label" x="40"  y="114">Uptime:</text>
     <text class="mono dots"  x="205" y="114">................................</text>
-    <text class="mono val"   x="520" y="114">23 years, 7 months and 20 days</text>
+    <text class="mono val"   x="520" y="114">23 years, 7 months and 21 days</text>
 
     <text class="mono label" x="40"  y="138">Host:</text>
     <text class="mono dots"  x="205" y="138">................................</text>
@@ -340,11 +340,11 @@
   
 <text class="mono label" x="40" y="320">Last Year</text>
 <text class="mono dots" x="220" y="320">......................</text>
-<text class="mono val" x="500" y="320">1275</text>
+<text class="mono val" x="500" y="320">1281</text>
 
 <text class="mono label" x="40" y="350">Current Streak</text>
 <text class="mono dots" x="220" y="350">......................</text>
-<text class="mono val" x="500" y="350">1</text>
+<text class="mono val" x="500" y="350">2</text>
 
 <text class="mono label" x="40" y="380">Longest Streak</text>
 <text class="mono dots" x="220" y="380">......................</text>
@@ -352,7 +352,7 @@
 
 <text class="mono label" x="40" y="410">Avg / Day</text>
 <text class="mono dots" x="220" y="410">......................</text>
-<text class="mono val" x="500" y="410">3.47</text>
+<text class="mono val" x="500" y="410">3.48</text>
 
 
 <text class="mono section" x="40" y="460">Languages.Usage</text>
