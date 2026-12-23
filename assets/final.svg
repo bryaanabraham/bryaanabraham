@@ -34,7 +34,7 @@
 
     <text class="mono label" x="40"  y="114">Uptime:</text>
     <text class="mono dots"  x="205" y="114">................................</text>
-    <text class="mono val"   x="520" y="114">23 years, 7 months and 27 days</text>
+    <text class="mono val"   x="520" y="114">23 years, 7 months and 28 days</text>
 
     <text class="mono label" x="40"  y="138">Host:</text>
     <text class="mono dots"  x="205" y="138">................................</text>
@@ -340,11 +340,11 @@
   
 <text class="mono label" x="40" y="320">Last Year</text>
 <text class="mono dots" x="220" y="320">......................</text>
-<text class="mono val" x="500" y="320">1400</text>
+<text class="mono val" x="500" y="320">1440</text>
 
 <text class="mono label" x="40" y="350">Current Streak</text>
 <text class="mono dots" x="220" y="350">......................</text>
-<text class="mono val" x="500" y="350">1</text>
+<text class="mono val" x="500" y="350">0</text>
 
 <text class="mono label" x="40" y="380">Longest Streak</text>
 <text class="mono dots" x="220" y="380">......................</text>
@@ -352,14 +352,14 @@
 
 <text class="mono label" x="40" y="410">Avg / Day</text>
 <text class="mono dots" x="220" y="410">......................</text>
-<text class="mono val" x="500" y="410">3.81</text>
+<text class="mono val" x="500" y="410">3.91</text>
 
 
 <text class="mono section" x="40" y="460">Languages.Usage</text>
 <text class="mono label" x="40" y="500">Python</text>
 <rect class="barbg" x="220" y="488" width="260" height="12" rx="6"/>
 <rect fill="#4ade80" x="220" y="488" width="126" height="12" rx="6"/>
-<text class="mono val" x="500" y="500">48.6%</text>
+<text class="mono val" x="500" y="500">48.7%</text>
 <text class="mono label" x="40" y="530">Jupyter Notebook</text>
 <rect class="barbg" x="220" y="518" width="260" height="12" rx="6"/>
 <rect fill="#60a5fa" x="220" y="518" width="120" height="12" rx="6"/>
